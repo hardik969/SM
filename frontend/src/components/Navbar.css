@@ -5,12 +5,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: 100%;
 }
 
 .navbar__left {
   display: flex;
   align-items: center;
   gap: 22px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -266,6 +268,10 @@
   flex-shrink: 0;
 }
 
+.navbar-cart--mobile {
+  display: none;
+}
+
 .navbar-cart:hover {
   transform: translateY(-1px);
 }
@@ -301,13 +307,12 @@
 
 @media (max-width: 860px) {
   .navbar {
-    align-items: flex-start;
-    gap: 14px;
+    align-items: stretch;
+    gap: 0;
   }
 
   .navbar__left {
-    flex: 1 1 auto;
-    min-width: 0;
+    width: 100%;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
@@ -324,6 +329,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
+    margin-top: 6px;
     padding: 14px;
     border: 1px solid rgba(18, 19, 26, 0.08);
     border-radius: 24px;
@@ -348,13 +354,38 @@
     padding: 0 16px;
   }
 
+  .navbar-link {
+    background: transparent;
+  }
+
+  .navbar-trigger {
+    background: transparent;
+  }
+
+  .navbar-item.is-open .navbar-trigger {
+    background: rgba(18, 19, 26, 0.05);
+  }
+
   .navbar-cart {
+    min-width: 0;
     min-height: 42px;
     padding: 0 18px;
   }
 
+  .navbar-cart--desktop {
+    display: none;
+  }
+
+  .navbar-cart--mobile {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
   .navbar-panel {
     position: static;
+    display: none;
     right: auto;
     grid-template-columns: 1fr;
     gap: 16px;
@@ -362,9 +393,12 @@
     padding: 18px;
     border-radius: 22px;
     transform: none;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .navbar-item.is-open .navbar-panel {
+    display: grid;
     transform: none;
   }
 
@@ -379,17 +413,20 @@
 }
 
 @media (max-width: 640px) {
-  .navbar {
-    gap: 12px;
-  }
-
   .navbar-brand {
     font-size: 0.9rem;
+    max-width: calc(100% - 56px);
   }
 
   .navbar-cart {
     width: 100%;
     justify-content: center;
+  }
+
+  .navbar-link,
+  .navbar-trigger {
+    min-height: 46px;
+    font-size: 0.95rem;
   }
 
   .navbar-panel__intro h3 {

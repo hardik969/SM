@@ -50,10 +50,20 @@ const Navbar = () => {
   const closeTimerRef = useRef(null)
 
   useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 860) {
+        setMobileMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('resize', handleResize)
+
     return () => {
       if (closeTimerRef.current) {
         window.clearTimeout(closeTimerRef.current)
       }
+
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 
@@ -87,6 +97,11 @@ const Navbar = () => {
     })
   }
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false)
+    setOpenMenu(false)
+  }
+
   return (
     <header className="navbar" onMouseLeave={closeStoreMenu}>
       <div className="navbar__left">
@@ -108,7 +123,7 @@ const Navbar = () => {
         </button>
 
         <nav className={`navbar-nav ${mobileMenuOpen ? 'is-open' : ''}`}>
-          <a href="/" className="navbar-link">
+          <a href="/" className="navbar-link" onClick={closeMobileMenu}>
             Home
           </a>
 
@@ -155,7 +170,7 @@ const Navbar = () => {
 
               <div className="navbar-panel__grid">
                 {storeLinks.map((link) => (
-                  <a key={link.title} className="navbar-panel__link" href="/">
+                  <a key={link.title} className="navbar-panel__link" href="/" onClick={closeMobileMenu}>
                     <span className="navbar-panel__title">{link.title}</span>
                     <span className="navbar-panel__desc">{link.description}</span>
                   </a>
@@ -164,19 +179,23 @@ const Navbar = () => {
             </div>
           </div>
 
-          <a href="/" className="navbar-link">
+          <a href="/" className="navbar-link" onClick={closeMobileMenu}>
             Blogs
           </a>
-          <a href="/" className="navbar-link">
+          <a href="/" className="navbar-link" onClick={closeMobileMenu}>
             Deals
+          </a>
+
+          <a href="/" className="navbar-cart navbar-cart--mobile" onClick={closeMobileMenu}>
+            <span>Pre-Order</span>
+            <CartIcon />
           </a>
         </nav>
       </div>
 
-      <a href="/" className="navbar-cart">
-      <span>Pre-Order</span>
+      <a href="/" className="navbar-cart navbar-cart--desktop">
+        <span>Pre-Order</span>
         <CartIcon />
-        
       </a>
     </header>
   )

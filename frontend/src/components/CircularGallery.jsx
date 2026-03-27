@@ -1,7 +1,7 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
 import { useEffect, useMemo, useRef } from 'react';
 import PhoneImg from '../assets/Phone.avif';
-import Laptop from  '../assets/laptop.jpg'
+import Laptop from  '../assets/Laptop.jpg'
 import Headphones from  '../assets/Headphones.webp'
 import Computer from  '../assets/Computer.jpg'
 import Gaming from  '../assets/Gaming.jpg'
