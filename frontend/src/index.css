@@ -1,0 +1,45 @@
+ 
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src:
+    url('https://cdn.jsdelivr.net/fontsource/fonts/google-sans-flex@latest/latin-wght-normal.woff2')
+      format('woff2'),
+    url('https://cdn.jsdelivr.net/fontsource/fonts/google-sans-flex@latest/latin-wght-normal.woff')
+      format('woff');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f6f4f1;
+  font-family: 'Google Sans Flex', sans-serif;
+  font-variation-settings: 'opsz' 14, 'wdth' 100;
+  color: #121317;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}

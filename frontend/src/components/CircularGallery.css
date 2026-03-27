@@ -1,0 +1,18 @@
+.circular-gallery {
+  width: 100%;
+ 
+  overflow: hidden;
+  cursor: grab;
+  border-radius: 16px;
+}
+
+.circular-gallery:active {
+  cursor: grabbing;
+}
+
+.circular-gallery canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
